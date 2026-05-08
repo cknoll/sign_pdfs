@@ -1,0 +1,41 @@
+#!/bin/bash
+
+pattern="$1"    # e.g. form*.pdf
+field="$2"      # e.g. 1/300,170,530,220/S1
+cert_path="$3"  # e.g. /path/to/my/cert.p12
+
+echo "field: $2"
+echo -e "cert_path: $3\n\n"
+
+# Guardrail: Check if the user forgot quotes and passed multiple files
+if [[ "$2" == *.pdf ]]; then
+    printf 'Error: It looks like your shell expanded the file pattern.\nPlease wrap the pattern in quotes, e.g., sign_pdfs "*.pdf"\n'
+    exit 1
+fi
+
+# Check if a pattern was provided
+if [ -z "$pattern" ]; then
+    echo "Usage: $0 'pattern*.pdf'"
+    exit 1
+fi
+
+# Loop through files matching the pattern
+for f in $pattern; do
+    # Ensure the file actually exists and isn't a directory
+    if [ -f "$f" ]; then
+        # Skip files already marked as signed
+        if [[ "$f" == *"_signed.pdf" ]]; then
+            echo "Notice: Skipping '$f' (Already has _signed suffix)"
+            continue
+        fi
+
+        out_file="${f%.pdf}_signed.pdf"
+        echo "Signing: '$f' -> '$out_file'..."
+
+        # CMD='echo pyhanko sign addsig --no-strict-syntax --style-name my-signature --field $field pkcs12 "$f" "$out_file" "$cert_path"'
+        CMD='pyhanko sign addsig --no-strict-syntax --style-name my-signature --field "$field" pkcs12 "$f" "$out_file" "$cert_path"'
+        eval $CMD
+    else
+        echo "No files found matching: $pattern"
+    fi
+done
