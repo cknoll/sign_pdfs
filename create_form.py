@@ -1,5 +1,4 @@
 from reportlab.pdfgen import canvas
-from reportlab.pdfbase import pdfform
 from reportlab.lib.pagesizes import LETTER
 
 def create_signature_form(filename):
@@ -12,12 +11,17 @@ def create_signature_form(filename):
 
     # Define Signature Field 1
     c.drawString(100, 550, "Signature of First Party:")
-    # x, y, width, height
-    pdfform.signature(c, "sig_1", 100, 500, 200, 40)
+    c.acroForm.signature(
+        name="sig_1",
+        x=100, y=500, width=200, height=40,
+    )
 
     # Define Signature Field 2
     c.drawString(100, 400, "Signature of Second Party:")
-    pdfform.signature(c, "sig_2", 100, 350, 200, 40)
+    c.acroForm.signature(
+        name="sig_2",
+        x=100, y=350, width=200, height=40,
+    )
 
     c.save()
     print(f"Success: {filename} created.")
