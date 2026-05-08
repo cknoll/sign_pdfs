@@ -28,3 +28,18 @@ To facilitate this I created a bash-function `sign_pdfs` along with some auxilia
 
 
 ### (1) Signing a PDF form in a prepared signature field
+
+
+
+
+## Development:
+
+To prepare `demo-form.pdf` the following command was used to add signature fields to the existing pdf:
+
+- `pyhanko sign addfields --field "1/57,697,130,727/Person1" --field "1/221,697,312,726/Person2" --field "1/392,697,476,724/Person3" demo-form-raw.pdf demo-form.pdf`
+
+The bounding boxes where determined by adding rect annotations with ocular and then using the command
+
+- `grep -a "/Rect" a.pdf | awk -F'[][]' '{ n=split($2, a, " "); j=0; for(i=1; i<=n; i++) if(a[i]!="") printf "%s%.0f", (j++?",":""), a[i]; print "" }'`
+
+to extract the bboxes of those rects.
