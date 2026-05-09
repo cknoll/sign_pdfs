@@ -10,6 +10,22 @@ if [ "$1" = "--extract-rects" ]; then
     grep -a "/Rect" "$file" | awk -F'[][]' '{ n=split($2, a, " "); j=0; for(i=1; i<=n; i++) if(a[i]!="") printf "%s%.0f", (j++?",":""), a[i]; print "" }'
     exit 0
 fi
+# Handle --detect-fields option
+if [ "$1" = "--detect-fields" ]; then
+    file="$2"
+    if [ -z "$file" ]; then
+        echo "Usage: $0 --detect-fields FILE.pdf"
+        exit 1
+    fi
+    pyhanko sign list "$file"
+    exit 0
+fi
+
+# Guardrail: Check if there is an unknown option
+if [[ "$1" == --* ]]; then
+    printf "Error: the option \'${1}\' is unknown.\n"
+    exit 1
+fi
 
 pattern="$1"    # e.g. form*.pdf
 field="$2"      # e.g. 1/300,170,530,220/S1
