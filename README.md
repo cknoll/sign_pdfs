@@ -2,6 +2,9 @@
 
 Signing PDFs on Linux can be frustrating. This repo might offer some relief.
 
+
+**Note:** A major overhaul for this repo is planned.
+
 ## Situation
 
 Some years ago [Okular](https://okular.kde.org/) introduced the possibility to cryptographically sign PDF documents. Great! It helped me in many cases. However, while I have never encountered problems with the cryptographic signature (which is the important part) the visual representation of those signatures (which is purely esthetic) is sometimes suboptimal and seems not not be customizable. Because in some situation the visual representation looks incomplete or broken I got complaints of other people which caused delays and friction in bureaucratic processes.
@@ -25,9 +28,13 @@ To facilitate this I created a bash-function `sign_pdfs` along with some auxilia
 - clone the repo
 - make the script executable: `chmod +x sign_pdf`
 
-## Preparation
+## Usage
 
-Sometimes it might be necessary to remove any passwords as they seem to interfere with the signing process. This also holds for empty passwords `''`.
+Note: This repo comes with some example PDFs and an example certificate `test_identity.p12` (self-signed, not used elsewhere).
+
+### Preparation
+
+Sometimes it might be necessary to remove passwords from the pdf as they seem to interfere with the signing process. This also holds for empty passwords `''`.
 
 - `qpdf --password='' --decrypt FILE_original.pdf FILE.pdf 2>&1`
 
