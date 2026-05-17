@@ -1,3 +1,12 @@
+This repo is obsolete. Use <https://github.com/cknoll/signpdf-ui> instead.
+
+<br><br><br>
+
+---
+
+---
+
+
 # Sign PDFs
 
 Signing PDFs on Linux can be frustrating. This repo might offer some relief.
